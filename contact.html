@@ -86,12 +86,7 @@
           <h2>Send a Tuition Request</h2>
           <p>Submit your details below. Your request goes directly to Ratna Ma’am, and an automated confirmation copy is sent to your email ID.</p>
 
-          <form id="inquiry-form" action="https://formsubmit.co/ratnagupta67262@gmail.com" method="POST" novalidate>
-            <input type="hidden" name="_subject" id="form-subject" value="New Tuition Inquiry — The Learning Nest" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_next" value="https://parthivi306.github.io/the-learning-nest/contact.html?submitted=1" />
-            <input type="hidden" name="_autoresponse" id="form-autoresponse" value="Thank you for contacting The Learning Nest (Ratna Ma'am's Classes). We have received your inquiry." />
-
+          <form id="inquiry-form" novalidate>
             <div class="form-row">
               <div class="form-group">
                 <label for="parent-name">Parent’s Name *</label>
@@ -188,6 +183,7 @@
             <h4 id="status-title">Request Sent to Ratna Ma’am!</h4>
             <p id="status-summary"></p>
             <div class="status-actions">
+              <a class="btn btn-primary btn-sm" id="mailto-link" href="mailto:ratnagupta67262@gmail.com" hidden>Send via Email App</a>
               <button class="btn btn-outline btn-sm" id="reset-form-btn" type="button">Send Another Request</button>
             </div>
           </div>
@@ -277,6 +273,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

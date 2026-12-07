@@ -97,33 +97,39 @@ function initSlotPrefill() {
 }
 
 /**
+ * EmailJS configuration for direct inquiry delivery + parent auto-reply confirmation.
+ * Replace the three placeholder values with your EmailJS dashboard IDs.
+ */
+const EMAILJS_CONFIG = {
+  publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
+  serviceId: "YOUR_EMAILJS_SERVICE_ID",
+  templateId: "YOUR_EMAILJS_TEMPLATE_ID"
+};
+
+/**
  * Validate inquiry form (10-digit phone 0-9, name checks, required parent email),
- * prepare FormSubmit auto-reply receipt for the parent's email, and handle ?submitted=1 return.
+ * send directly via EmailJS (with linked auto-reply to parent's email) when configured,
+ * and fall back cleanly to mailto if offline or unconfigured.
  */
 function initInquiryForm() {
   const form = document.getElementById("inquiry-form");
   const statusBox = document.getElementById("form-status");
+  const statusTitle = document.getElementById("status-title");
   const summaryEl = document.getElementById("status-summary");
+  const mailtoLink = document.getElementById("mailto-link");
   const resetBtn = document.getElementById("reset-form-btn");
   const phoneInput = document.getElementById("parent-phone");
 
   if (!form || !statusBox) return;
 
-  // Show confirmation state when returning from FormSubmit (_next=?submitted=1)
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("submitted") === "1") {
-    let savedSummary = "";
-    try {
-      savedSummary = sessionStorage.getItem("tln_last_inquiry") || "";
-      sessionStorage.removeItem("tln_last_inquiry");
-    } catch {
-      savedSummary = "";
-    }
-    summaryEl.textContent =
-      savedSummary ||
-      "Thank you! Your tuition inquiry has been sent to Mrs. Ratna Gupta, and a confirmation email with your details has been sent to your email address.";
-    form.hidden = true;
-    statusBox.classList.add("visible");
+  const isEmailJsConfigured =
+    typeof window.emailjs !== "undefined" &&
+    !EMAILJS_CONFIG.publicKey.startsWith("YOUR_") &&
+    !EMAILJS_CONFIG.serviceId.startsWith("YOUR_") &&
+    !EMAILJS_CONFIG.templateId.startsWith("YOUR_");
+
+  if (isEmailJsConfigured) {
+    window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
   }
 
   const requiredFields = [
@@ -170,7 +176,7 @@ function initInquiryForm() {
     });
   };
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearErrors();
 
@@ -215,52 +221,79 @@ function initInquiryForm() {
     }
 
     const notes = document.getElementById("notes").value.trim() || "None";
-    const subjectInput = document.getElementById("form-subject");
-    const autoresponseInput = document.getElementById("form-autoresponse");
+    const subjectText = `Tuition Inquiry: ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]})`;
+    const plainMessage =
+      `Hello Ratna Ma'am,\n\n` +
+      `I would like to inquire about primary tuition at The Learning Nest.\n\n` +
+      `Parent Name: ${values["parent-name"]}\n` +
+      `Student Name: ${values["student-name"]}\n` +
+      `Class: ${values["student-class"]}\n` +
+      `Board: ${values["school-board"]}\n` +
+      `Preferred Slot: ${values["preferred-slot"]}\n` +
+      `Parent Mobile: ${values["parent-phone"]}\n` +
+      `Parent Email: ${values["parent-email"]}\n` +
+      `Additional Notes: ${notes}\n\n` +
+      `Please confirm slot availability, exact address, and monthly fee details.\nThank you!`;
 
-    if (subjectInput) {
-      subjectInput.value = `Tuition Inquiry: ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]})`;
-    }
-    if (autoresponseInput) {
-      autoresponseInput.value =
-        `Hello ${values["parent-name"]},\n\n` +
-        `Your tuition request has been sent to The Learning Nest (Ratna Ma'am's Classes).\n\n` +
-        `Submitted Details:\n` +
-        `- Student: ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]})\n` +
-        `- Preferred Slot: ${values["preferred-slot"]}\n` +
-        `- Mobile Number: ${values["parent-phone"]}\n` +
-        `- Notes: ${notes}\n\n` +
-        `Mrs. Ratna Gupta will contact you shortly with monthly fee details and the exact home address near Maheshwar Park, Yashoda Nagar, Kanpur.\n\n` +
-        `Warm regards,\nThe Learning Nest — Ratna Ma'am's Classes`;
-    }
-
-    try {
-      sessionStorage.setItem(
-        "tln_last_inquiry",
-        `Thank you, ${values["parent-name"]}! Your request for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) has been sent to Ratna Ma'am, and a confirmation email has been sent to ${values["parent-email"]}.`
-      );
-    } catch {
-      // Ignore storage failures in private browsing
+    if (mailtoLink) {
+      mailtoLink.href = `mailto:ratnagupta67262@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(plainMessage)}`;
+      mailtoLink.hidden = true;
     }
 
     const submitBtn = document.getElementById("submit-btn");
+    const originalBtnText = submitBtn ? submitBtn.textContent : "Submit Tuition Request";
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting Request...";
     }
 
-    form.submit();
+    let sentDirectly = false;
+
+    if (isEmailJsConfigured) {
+      try {
+        await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+          parent_name: values["parent-name"],
+          student_name: values["student-name"],
+          student_class: values["student-class"],
+          school_board: values["school-board"],
+          preferred_slot: values["preferred-slot"],
+          parent_phone: values["parent-phone"],
+          email: values["parent-email"],
+          notes
+        });
+        sentDirectly = true;
+      } catch {
+        sentDirectly = false;
+      }
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalBtnText;
+    }
+
+    if (sentDirectly) {
+      if (statusTitle) statusTitle.textContent = "Request Sent to Ratna Ma’am!";
+      summaryEl.textContent =
+        `Thank you, ${values["parent-name"]}! Your request for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) has been sent directly to ratnagupta67262@gmail.com, and a confirmation email has been sent to ${values["parent-email"]}.`;
+    } else {
+      if (statusTitle) statusTitle.textContent = "Request Prepared!";
+      summaryEl.textContent =
+        `Thank you, ${values["parent-name"]}! Your request for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) is ready. Click "Send via Email App" below to dispatch it directly to ratnagupta67262@gmail.com.`;
+      if (mailtoLink) mailtoLink.hidden = false;
+    }
+
+    form.hidden = true;
+    statusBox.classList.add("visible");
   });
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       form.reset();
       clearErrors();
+      if (mailtoLink) mailtoLink.hidden = true;
       statusBox.classList.remove("visible");
       form.hidden = false;
-      if (window.history.replaceState) {
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
     });
   }
 }

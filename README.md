@@ -6,11 +6,11 @@ A clean, responsive static website built for **The Learning Nest (Ratna Ma'am's 
 - `index.html` — Homepage with hero overview, parent trust cards, interactive Class 1–5 level tabs, alumni milestones, and parent testimonials.
 - `about.html` — Profile for Mrs. Ratna Gupta (M.A. Psychology, B.A., DOEACC 'O' Level), qualifications table, daily 75-minute study rhythm, and home study setting.
 - `courses.html` — Subject category filter, school board alignment guide (CBSE, ICSE, UP Board), 3 selectable Mon–Sat batch slots, variable fee note, 6 student house rules, and FAQ accordion.
-- `contact.html` — Broad neighborhood details (`Yashoda Nagar, Near Maheshwar Park, Kanpur 208011`), inquiry email (`ratnagupta67262@gmail.com`) with copy button, validated inquiry form (10-digit phone check + required email for FormSubmit auto-reply confirmation), and a broad neighborhood Google Map.
+- `contact.html` — Broad neighborhood details (`Yashoda Nagar, Near Maheshwar Park, Kanpur 208011`), inquiry email (`ratnagupta67262@gmail.com`) with copy button, validated inquiry form (10-digit phone check + EmailJS integration with parent auto-reply and `mailto:` fallback), and a broad neighborhood Google Map.
 
 ## Tech Stack
 - **HTML5**, **CSS3** (clean white `#FFFFFF`, deep ink `#16211E`, teal `#0EA99E`), and **Vanilla JavaScript**
-- **FormSubmit** for inquiry delivery and parent confirmation auto-reply
+- **EmailJS** (with `mailto:` fallback) for inquiry delivery and parent confirmation auto-reply
 - **GitHub Pages** for free public hosting
 
 ## Photo Credits (Creative Commons)
