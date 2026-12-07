@@ -230,17 +230,10 @@ function initInquiryForm() {
     if (mailtoLink) mailtoLink.href = mailtoUrl;
 
     summaryEl.textContent =
-      `Your inquiry for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) has been prepared with To: ${recipient}. Just press Send in Gmail (or use Open Mail App below).`;
+      `Your inquiry for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) is ready with To: ${recipient}. Click "Open in Gmail" (or "Open Mail App" on mobile) below to send it.`;
 
     form.hidden = true;
     statusBox.classList.add("visible");
-
-    const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
-    if (isMobile) {
-      window.location.href = mailtoUrl;
-    } else {
-      window.open(gmailUrl, "_blank", "noopener,noreferrer");
-    }
   });
 
   if (resetBtn) {
