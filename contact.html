@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Request Demo | The Learning Nest</title>
+  <meta name="description" content="Send a tuition inquiry or demo class request to The Learning Nest (Ratna Ma'am's Classes) near Maheshwar Park, Yashoda Nagar, Kanpur." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <a class="brand-name" href="index.html">The Learning Nest</a>
+        <span class="brand-side">Ratna Ma’am’s Classes</span>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="courses.html">Classes &amp; Rules</a></li>
+          <li><a class="active" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Parent Inquiry &amp; Demo Request</span>
+        <h1>Get in Touch with The Learning Nest</h1>
+        <p>
+          Submit your child’s class, school board, and preferred slot below to request fee details, a trial session, or
+          the exact home address near Maheshwar Park.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div>
+          <h2>Tuition Details &amp; Location</h2>
+          <p>
+            Classes are conducted at Mrs. Ratna Gupta’s home study space. For household privacy, the exact house number
+            is shared directly once your inquiry is confirmed.
+          </p>
+
+          <div class="info-list">
+            <div class="info-box">
+              <strong>Neighborhood Landmark</strong>
+              <span>Yashoda Nagar, Near Maheshwar Park, Kanpur 208011, Uttar Pradesh</span>
+            </div>
+
+            <div class="info-box">
+              <strong>Email for Inquiries</strong>
+              <div class="inline-copy-row">
+                <a href="mailto:ratnagupta67262@gmail.com">ratnagupta67262@gmail.com</a>
+                <button class="copy-chip" type="button" data-copy-text="ratnagupta67262@gmail.com">Copy Email</button>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <strong>Home Batch Timings (Monday – Saturday)</strong>
+              <span>Slot A: 3:30 PM – 4:45 PM<br />Slot B: 5:00 PM – 6:15 PM<br />Slot C: 6:30 PM – 7:45 PM</span>
+            </div>
+
+            <div class="info-box">
+              <strong>Classes, Boards &amp; Fees</strong>
+              <span>Classes 1 to 5 (All Subjects) • CBSE, ICSE &amp; UP Board (Hindi &amp; English Medium) • Variable monthly fees based on class &amp; needs.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>Send a Tuition Request</h2>
+          <p>Fill out the form below to send your tuition request directly to Ratna Ma’am’s email.</p>
+
+          <form id="inquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="parent-name">Parent’s Name *</label>
+                <input type="text" id="parent-name" name="parentName" placeholder="e.g., Mrs. Anjali Sharma" required />
+                <span class="error-msg" data-error-for="parent-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="student-name">Student’s Name *</label>
+                <input type="text" id="student-name" name="studentName" placeholder="e.g., Aarav" required />
+                <span class="error-msg" data-error-for="student-name"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="student-class">Class *</label>
+                <select id="student-class" name="studentClass" required>
+                  <option value="">Select Class</option>
+                  <option value="Class 1">Class 1</option>
+                  <option value="Class 2">Class 2</option>
+                  <option value="Class 3">Class 3</option>
+                  <option value="Class 4">Class 4</option>
+                  <option value="Class 5">Class 5</option>
+                </select>
+                <span class="error-msg" data-error-for="student-class"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="school-board">School Board *</label>
+                <select id="school-board" name="schoolBoard" required>
+                  <option value="">Select Board</option>
+                  <option value="CBSE">CBSE</option>
+                  <option value="ICSE">ICSE</option>
+                  <option value="UP Board (English Medium)">UP Board (English Medium)</option>
+                  <option value="UP Board (Hindi Medium)">UP Board (Hindi Medium)</option>
+                </select>
+                <span class="error-msg" data-error-for="school-board"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="preferred-slot">Preferred Batch Slot *</label>
+                <select id="preferred-slot" name="preferredSlot" required>
+                  <option value="">Select Time Slot</option>
+                  <option value="Slot A (3:30 PM - 4:45 PM)">Slot A (3:30 PM – 4:45 PM)</option>
+                  <option value="Slot B (5:00 PM - 6:15 PM)">Slot B (5:00 PM – 6:15 PM)</option>
+                  <option value="Slot C (6:30 PM - 7:45 PM)">Slot C (6:30 PM – 7:45 PM)</option>
+                  <option value="Flexible / Need Guidance">Flexible / Need Guidance</option>
+                </select>
+                <span class="error-msg" data-error-for="preferred-slot"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="parent-phone">Parent Mobile Number (10 Digits) *</label>
+                <input
+                  type="tel"
+                  id="parent-phone"
+                  name="parentPhone"
+                  inputmode="numeric"
+                  maxlength="10"
+                  pattern="[0-9]{10}"
+                  placeholder="e.g., 9876543210"
+                  required
+                />
+                <span class="field-hint">Enter 10 digits (0–9 only, without +91).</span>
+                <span class="error-msg" data-error-for="parent-phone"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="parent-email">Parent Email Address (Optional)</label>
+              <input
+                type="email"
+                id="parent-email"
+                name="parentEmail"
+                placeholder="e.g., parent@example.com"
+              />
+              <span class="error-msg" data-error-for="parent-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Questions or Child’s Learning Needs (Optional)</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="Share subjects needing extra focus, school name, or fee/demo class questions..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" id="submit-btn" type="submit">Submit Tuition Request</button>
+          </form>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite">
+            <h4 id="status-title">Request Sent to Ratna Ma’am!</h4>
+            <p id="status-summary"></p>
+            <div class="status-actions">
+              <a class="btn btn-accent btn-sm" id="mailto-link" href="mailto:ratnagupta67262@gmail.com" hidden>Send via Email App</a>
+              <button class="btn btn-outline btn-sm" id="reset-form-btn" type="button">Send Another Request</button>
+            </div>
+            <div class="unlocked-box">
+              <strong>Unlocked Tuition Home Directions</strong>
+              <p>Since you raised an inquiry, you can now open the exact home location pin in your Maps app:</p>
+              <div class="status-actions">
+                <a class="btn btn-primary btn-sm" id="status-gmaps-link" href="#location-map">View Exact Pin on Map</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="location-map">
+      <div class="container">
+        <div class="map-card">
+          <div class="map-grid">
+            <div>
+              <span class="eyebrow">Reach The Learning Nest</span>
+              <h2>Neighborhood Location &amp; Maps Navigation</h2>
+              <p>
+                Classes are held at Mrs. Ratna Gupta’s home in <strong>Yashoda Nagar (near Maheshwar Park), Kanpur 208011</strong>.
+                Right now the map shows the general neighborhood area only.
+              </p>
+              <p class="map-note" id="map-privacy-note">
+                Address Privacy Notice: For household safety, the exact house pin and Google Maps directions link stay
+                hidden until you submit a tuition query in the form above.
+              </p>
+
+              <div class="map-actions" id="map-locked-actions">
+                <a
+                  class="btn btn-primary btn-sm"
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Yashoda+Nagar,+Kanpur,+Uttar+Pradesh+208011"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Area in Google Maps
+                </a>
+              </div>
+
+              <div class="map-actions" id="map-unlocked-actions" hidden>
+                <a
+                  class="btn btn-primary btn-sm"
+                  id="exact-gmaps-btn"
+                  href="#location-map"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Exact Location in Google Maps
+                </a>
+                <a
+                  class="btn btn-outline btn-sm"
+                  id="exact-amaps-btn"
+                  href="#location-map"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open in Apple Maps
+                </a>
+              </div>
+            </div>
+
+            <div class="map-frame">
+              <iframe
+                id="tuition-map-iframe"
+                title="Neighborhood map of Yashoda Nagar, Kanpur"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Yashoda+Nagar,+Kanpur,+Uttar+Pradesh+208011&amp;z=14&amp;output=embed"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>The Learning Nest</h3>
+          <p>
+            Ratna Ma’am’s Classes — Home-based primary tuition for Classes 1–5 (All Subjects) across CBSE, ICSE, and
+            UP Board in Yashoda Nagar, near Maheshwar Park, Kanpur.
+          </p>
+          <p><strong>Email:</strong> <a href="mailto:ratnagupta67262@gmail.com">ratnagupta67262@gmail.com</a></p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Mrs. Ratna Gupta</a></li>
+            <li><a href="courses.html">Subjects, Slots &amp; Home Rules</a></li>
+            <li><a href="contact.html">Request Demo / Contact</a></li>
+            <li><a href="contact.html#location-map">Neighborhood Map (Kanpur)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Home Batch Slots (Mon–Sat)</h4>
+          <ul class="footer-links">
+            <li>Slot A: 3:30 PM – 4:45 PM</li>
+            <li>Slot B: 5:00 PM – 6:15 PM</li>
+            <li>Slot C: 6:30 PM – 7:45 PM</li>
+            <li>Fees: Variable by class &amp; board</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The Learning Nest — Ratna Ma’am’s Classes.</span>
+        <span>Yashoda Nagar, Near Maheshwar Park, Kanpur</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

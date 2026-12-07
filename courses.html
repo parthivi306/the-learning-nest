@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classes, Slots &amp; Rules | The Learning Nest</title>
+  <meta name="description" content="Explore Classes 1-5 subjects (CBSE, ICSE, UP Board), home batch time slots, variable fee information, and student house rules at The Learning Nest." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <a class="brand-name" href="index.html">The Learning Nest</a>
+        <span class="brand-side">Ratna Ma’am’s Classes</span>
+      </div>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a class="active" href="courses.html">Classes &amp; Rules</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Classes 1 to 5 • All Subjects</span>
+        <h1>Subjects, Home Batch Slots &amp; Student Rules</h1>
+        <p>
+          Students visit Ratna Ma’am’s home study room in scheduled slots. Below is everything parents need to know about
+          syllabus coverage, timings, variable fees, and house guidelines.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Curriculum Support</span>
+          <h2>All Subjects across CBSE, ICSE &amp; UP Board</h2>
+          <p>Available in both <strong>English Medium</strong> and <strong>Hindi Medium</strong> for Classes 1 to 5.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter subjects by category">
+          <button class="filter-btn active" type="button" data-filter="all">All Subjects</button>
+          <button class="filter-btn" type="button" data-filter="languages">Languages &amp; Reading</button>
+          <button class="filter-btn" type="button" data-filter="stem">Maths, EVS &amp; Computer</button>
+          <button class="filter-btn" type="button" data-filter="support">Homework &amp; Exams</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="card subject-card" data-category="languages">
+            <div class="card-badge">EN</div>
+            <h3>English &amp; Reading</h3>
+            <p>Phonics, pronunciation, grammar fundamentals, comprehension passages, neat handwriting, and sentence framing.</p>
+          </article>
+
+          <article class="card subject-card" data-category="languages">
+            <div class="card-badge">हि</div>
+            <h3>Hindi (Vyakaran &amp; Pathan)</h3>
+            <p>Matra accuracy, clear reading, spelling confidence, vyakaran basics, and neat written expression.</p>
+          </article>
+
+          <article class="card subject-card" data-category="stem">
+            <div class="card-badge">∑</div>
+            <h3>Mathematics</h3>
+            <p>Number sense, tables, step-by-step arithmetic, fractions, geometry basics, and logical word problems.</p>
+          </article>
+
+          <article class="card subject-card" data-category="stem">
+            <div class="card-badge">EVS</div>
+            <h3>EVS, Science &amp; Social Studies</h3>
+            <p>Concept-first explanations using everyday examples, diagram labeling, and easy-to-remember chapter notes.</p>
+          </article>
+
+          <article class="card subject-card" data-category="stem">
+            <div class="card-badge">PC</div>
+            <h3>Computer Basics</h3>
+            <p>Foundational computer terminology and school computer-book guidance backed by DOEACC ‘O’ Level training.</p>
+          </article>
+
+          <article class="card subject-card" data-category="support">
+            <div class="card-badge">HW</div>
+            <h3>Homework &amp; Exam Prep</h3>
+            <p>Daily school homework checks, weekly mini-tests, and calm revision before unit exams and finals.</p>
+          </article>
+        </div>
+
+        <div class="board-guide">
+          <div class="board-guide-head">
+            <div>
+              <h3>School Board Alignment Guide</h3>
+              <p>Select your child’s board to see how daily tuition supports their school syllabus.</p>
+            </div>
+            <div class="board-tabs" role="tablist" aria-label="School boards">
+              <button class="board-tab active" type="button" role="tab" aria-selected="true" data-board="board-cbse">CBSE</button>
+              <button class="board-tab" type="button" role="tab" aria-selected="false" data-board="board-icse">ICSE</button>
+              <button class="board-tab" type="button" role="tab" aria-selected="false" data-board="board-up">UP Board</button>
+            </div>
+          </div>
+
+          <div class="board-panel active" id="board-cbse" role="tabpanel">
+            <h4>CBSE Primary Curriculum (Classes 1–5)</h4>
+            <p>
+              Follows NCERT / school-prescribed CBSE books with emphasis on conceptual Maths word problems, EVS activities,
+              English &amp; Hindi reading comprehension, and regular worksheet practice before periodic tests.
+            </p>
+          </div>
+
+          <div class="board-panel" id="board-icse" role="tabpanel">
+            <h4>ICSE Primary Curriculum (Classes 1–5)</h4>
+            <p>
+              Extra focus on detailed English grammar &amp; vocabulary, neat structured answer writing in Science and Social
+              Studies, mental math speed, and thorough chapter-by-chapter revision for term exams.
+            </p>
+          </div>
+
+          <div class="board-panel" id="board-up" role="tabpanel">
+            <h4>UP Board — Hindi &amp; English Medium (Classes 1–5)</h4>
+            <p>
+              Comfortable bilingual explanation in both Hindi and English so students master matras, Hindi &amp; English
+              translation, core arithmetic, and neat notebook writing without feeling overwhelmed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="slots">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Home Tuition Schedule</span>
+          <h2>Choose a Convenient Time Slot (Mon – Sat)</h2>
+          <p>Students attend in person at Ratna Ma’am’s home study room. Pick a slot to pre-fill your inquiry request.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card slot-card">
+            <div>
+              <span class="slot-tag">Slot A • Afternoon</span>
+              <div class="slot-time">3:30 PM – 4:45 PM</div>
+              <p>Ideal for Classes 1–3 students returning early from school who prefer finishing homework before evening play.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="contact.html?slot=Slot+A+(3:30+PM+-+4:45+PM)">Select Slot A</a>
+          </article>
+
+          <article class="card slot-card">
+            <div>
+              <span class="slot-tag">Slot B • Early Evening</span>
+              <div class="slot-time">5:00 PM – 6:15 PM</div>
+              <p>Balanced evening batch for Classes 1–5 covering daily school homework, reading practice, and core subjects.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="contact.html?slot=Slot+B+(5:00+PM+-+6:15+PM)">Select Slot B</a>
+          </article>
+
+          <article class="card slot-card">
+            <div>
+              <span class="slot-tag">Slot C • Evening</span>
+              <div class="slot-time">6:30 PM – 7:45 PM</div>
+              <p>Focused late-evening batch well suited for Classes 4 &amp; 5 students needing deeper syllabus and test practice.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="contact.html?slot=Slot+C+(6:30+PM+-+7:45+PM)">Select Slot C</a>
+          </article>
+        </div>
+
+        <div class="fee-banner">
+          <div>
+            <h3>Transparent Variable Monthly Fees</h3>
+            <p>
+              Monthly tuition fees vary depending on the student’s <strong>class level (Classes 1–3 vs. 4–5)</strong>,
+              <strong>school board</strong>, and <strong>batch or individual attention needs</strong>. Exact fee details
+              are shared directly with parents during the inquiry / demo interaction.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="contact.html">Ask About Fees</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rules">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Home Study Etiquette</span>
+          <h2>Student Rules at Ratna Ma’am’s Home</h2>
+          <p>
+            Because classes are conducted inside a family home, simple and respectful guidelines keep every child safe,
+            focused, and comfortable.
+          </p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <div class="rule-num">1</div>
+            <div>
+              <h4>Arrive 5 Minutes Before Your Slot</h4>
+              <p>Punctuality helps the entire batch start calmly on time without interrupting ongoing lessons.</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-num">2</div>
+            <div>
+              <h4>Keep Footwear Neatly Outside</h4>
+              <p>Students should place shoes or sandals neatly on the designated rack before entering the study room.</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-num">3</div>
+            <div>
+              <h4>Bring School Diary &amp; Stationery</h4>
+              <p>Every student must carry their school diary, required textbooks, pencils, eraser, and water bottle daily.</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-num">4</div>
+            <div>
+              <h4>No Mobile Phones, Smartwatches or Toys</h4>
+              <p>Gadgets and toys are not allowed during the 75-minute study slot so children stay focused.</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-num">5</div>
+            <div>
+              <h4>Respect the Home &amp; Fellow Students</h4>
+              <p>Speak politely, avoid wandering into non-study rooms, and keep desks and shared spaces tidy.</p>
+            </div>
+          </div>
+
+          <div class="rule-item">
+            <div class="rule-num">6</div>
+            <div>
+              <h4>Inform in Advance for Leave &amp; Pick-Up</h4>
+              <p>Parents are requested to message/email in advance for planned leave and arrive promptly at slot end.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">Parent Questions</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>Can we visit for a trial or demo class before joining?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Parents can request a short introductory interaction and trial session through the Contact page so both
+              parent and child feel completely comfortable.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Do you teach Hindi Medium UP Board students as well as CBSE and ICSE?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Ratna Ma’am is fluent in both Hindi and English and supports CBSE, ICSE, and UP Board (both Hindi and
+              English medium) for Classes 1 to 5.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>How do we get the exact home address in Yashoda Nagar?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              For family privacy, the public website lists the neighborhood landmark (Yashoda Nagar, near Maheshwar Park,
+              Kanpur). Once you submit a request on the Contact page or email ratnagupta67262@gmail.com, the exact address
+              and visiting time are shared directly.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Why are fees marked as variable?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              Syllabus depth and time requirements differ between Class 1–2, Class 3–4, and Class 5, as well as across
+              boards. Fees are explained clearly during the initial parent discussion with no hidden charges.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>The Learning Nest</h3>
+          <p>
+            Ratna Ma’am’s Classes — Home-based primary tuition for Classes 1–5 (All Subjects) across CBSE, ICSE, and
+            UP Board in Yashoda Nagar, near Maheshwar Park, Kanpur.
+          </p>
+          <p><strong>Email:</strong> <a href="mailto:ratnagupta67262@gmail.com">ratnagupta67262@gmail.com</a></p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Mrs. Ratna Gupta</a></li>
+            <li><a href="courses.html">Subjects, Slots &amp; Home Rules</a></li>
+            <li><a href="contact.html">Request Demo / Contact</a></li>
+            <li><a href="contact.html#location-map">Neighborhood Map (Kanpur)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Home Batch Slots (Mon–Sat)</h4>
+          <ul class="footer-links">
+            <li>Slot A: 3:30 PM – 4:45 PM</li>
+            <li>Slot B: 5:00 PM – 6:15 PM</li>
+            <li>Slot C: 6:30 PM – 7:45 PM</li>
+            <li>Fees: Variable by class &amp; board</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The Learning Nest — Ratna Ma’am’s Classes.</span>
+        <span>Yashoda Nagar, Near Maheshwar Park, Kanpur</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

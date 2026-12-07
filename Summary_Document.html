@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Final Project — Summary Document</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --amber: #d97706;
+      --border: #d8d2c5;
+      --bg-soft: #f7f4ee;
+      --text: #1f2937;
+      --muted: #4b5563;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.55;
+      background: #e5e7eb;
+    }
+
+    .toolbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .toolbar button {
+      background: var(--amber);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page {
+      max-width: 850px;
+      margin: 1.5rem auto;
+      background: #fff;
+      padding: 2.5rem 2.75rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: 1.75rem;
+      margin: 0 0 0.25rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      font-size: 0.98rem;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.18rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.3rem;
+      margin: 1.65rem 0 0.75rem;
+    }
+
+    h3 {
+      color: var(--navy);
+      font-size: 1rem;
+      margin: 0.9rem 0 0.35rem;
+    }
+
+    p { margin: 0 0 0.65rem; }
+    ul { margin: 0 0 0.75rem 1.25rem; padding: 0; }
+    li { margin-bottom: 0.3rem; }
+
+    .meta-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .meta-row label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .meta-row input {
+      width: 100%;
+      padding: 0.38rem 0.6rem;
+      border: 1px dashed #9ca3af;
+      border-radius: 4px;
+      font-size: 0.94rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0.65rem 0;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .wireframes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .wf-card {
+      border: 1.5px solid var(--navy);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: #fafafa;
+      font-size: 0.82rem;
+      break-inside: avoid;
+    }
+
+    .wf-title {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .wf-box {
+      border: 1px dashed #6b7280;
+      background: #fff;
+      padding: 0.35rem 0.5rem;
+      margin-bottom: 0.35rem;
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    .wf-box.highlight {
+      background: #fef3c7;
+      border-color: #d97706;
+      font-weight: 600;
+    }
+
+    .wf-cols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .wf-cols .wf-box {
+      margin-bottom: 0;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .page {
+        box-shadow: none;
+        margin: 0;
+        padding: 0.5rem 0.75rem;
+        max-width: 100%;
+      }
+      .meta-row input {
+        border: none;
+        padding: 0;
+        background: transparent;
+        font-weight: 600;
+      }
+      .wf-card, .meta-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Fill in your Roll Number &amp; both GitHub links below, then click <strong>Save as PDF</strong> (filename: <code>RollNo_WD_FinalProject.pdf</code>).</span>
+    <button type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="page">
+    <h1>Web Development Final Project — Summary Document</h1>
+    <p class="subtitle">Business Website for <strong>The Learning Nest (Ratna Ma’am’s Classes)</strong>, Kanpur</p>
+
+    <section class="meta-box">
+      <div class="meta-row">
+        <label for="roll-no">Student Roll Number:</label>
+        <input id="roll-no" type="text" placeholder="Enter your Roll No (e.g., 25129999)" />
+      </div>
+      <div class="meta-row">
+        <label for="live-url">Live Website Link (GitHub Pages):</label>
+        <input id="live-url" type="url" placeholder="https://your-username.github.io/the-learning-nest/" />
+      </div>
+      <div class="meta-row">
+        <label for="repo-url">GitHub Source Code Repository:</label>
+        <input id="repo-url" type="url" placeholder="https://github.com/your-username/the-learning-nest" />
+      </div>
+    </section>
+
+    <h2>1. Business Overview &amp; Owner Permission</h2>
+    <p>
+      <strong>Business Name:</strong> The Learning Nest — Ratna Ma’am’s Classes<br />
+      <strong>Owner / Educator:</strong> Mrs. Ratna Gupta (M.A. Psychology, B.A., DOEACC ‘O’ Level)<br />
+      <strong>Location:</strong> Yashoda Nagar, near Maheshwar Park, Kanpur 208011, Uttar Pradesh<br />
+      <strong>Contact Email:</strong> ratnagupta67262@gmail.com
+    </p>
+    <p>
+      The Learning Nest is a local home-based primary tuition center offering personalized instruction for
+      <strong>Classes 1 to 5 across all subjects</strong> (English, Hindi, Mathematics, EVS/Science, Social Studies, and
+      Computer Basics) for <strong>CBSE, ICSE, and UP Board</strong> (both Hindi and English medium) students.
+      Permission was obtained from Mrs. Ratna Gupta to design, build, and showcase this website for her tuition classes.
+      To respect household privacy on a public website, only the neighborhood landmark (Maheshwar Park, Yashoda Nagar)
+      and inquiry email are displayed publicly; the exact house address is shared directly after inquiry confirmation.
+    </p>
+
+    <h2>2. Owner Interview Summary, Goals &amp; Target Audience</h2>
+    <ul>
+      <li><strong>Website Purpose:</strong> Build a trustworthy, welcoming online presence where local parents can review subjects, board alignment, daily time slots, educator credentials, and home-study guidelines, locate the neighborhood on a map, and submit demo-class requests.</li>
+      <li><strong>Target Audience:</strong> Parents of primary school students (Classes 1–5) near Yashoda Nagar, Kanpur, seeking patient, small-batch home tuition rather than crowded coaching centers.</li>
+      <li><strong>Key Requirements Gathered:</strong>
+        <ul>
+          <li>Emphasize Mrs. Ratna Gupta’s M.A. Psychology qualification, bilingual fluency (Hindi &amp; English), and patient teaching style.</li>
+          <li>Showcase long-term student mentorship outcomes (96% in Class 10, 93% in Class 12, IIM Bangalore BBA, Software Engineer at Airtel).</li>
+          <li>Include trust-building primary features: 5–6 student small-batch cap, bi-weekly parent progress updates, and a 30-minute introductory meet &amp; assessment.</li>
+          <li>Display the three Mon–Sat home slots (3:30–4:45 PM, 5:00–6:15 PM, 6:30–7:45 PM), explain variable fees, and outline clear student house rules.</li>
+          <li>Provide a general neighborhood map by default (for household privacy) that dynamically unlocks the exact home pin and Google Maps / Apple Maps directions only after a parent submits a validated inquiry (including strict 10-digit 0–9 phone validation, name checks, and optional email validation), without requiring a backend.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>3. Design Decisions &amp; Tech Stack</h2>
+    <p>
+      <strong>Branding (No-Logo Rule Compliance):</strong> Because the tuition center does not have an existing graphic logo,
+      no logo was created. Instead, the name <em>The Learning Nest</em> paired with <em>Ratna Ma’am’s Classes</em> is styled
+      as a clean typographic wordmark.
+    </p>
+    <div class="swatches">
+      <div class="swatch"><span class="dot" style="background:#1b365d"></span> Deep Navy (#1B365D) — Trust &amp; Academics</div>
+      <div class="swatch"><span class="dot" style="background:#d97706"></span> Warm Amber (#D97706) — Warmth &amp; CTAs</div>
+      <div class="swatch"><span class="dot" style="background:#fffdf8"></span> Warm Cream (#FFFDF8) — Easy Reading</div>
+      <div class="swatch"><span class="dot" style="background:#2d6a4f"></span> Sage Green (#2D6A4F) — Calm &amp; Rules</div>
+    </div>
+    <p>
+      <strong>Tools &amp; Architecture:</strong> Built with semantic <strong>HTML5</strong> (4 linked pages), custom
+      <strong>CSS3</strong> (CSS variables, Flexbox, CSS Grid, and responsive breakpoints at <code>960px</code> and
+      <code>720px</code> using Google Fonts <em>Fraunces</em> &amp; <em>Plus Jakarta Sans</em>), and <strong>Vanilla JavaScript</strong>
+      for the mobile hamburger drawer, class-level tabs, subject category filters, school board guide switcher, FAQ
+      accordion, URL slot pre-filling, clipboard copy buttons, and form validation with pre-filled email dispatch.
+      Hosted publicly on <strong>GitHub Pages</strong>.
+    </p>
+
+    <h2>4. Website Wireframes (4-Page Structure + Mobile Adaptation)</h2>
+    <p>Standalone desktop and mobile wireframes are also included in <code>Wireframes.html</code> inside the repository.</p>
+    <div class="wireframes">
+      <div class="wf-card">
+        <div class="wf-title">1. Homepage (index.html)</div>
+        <div class="wf-box">Header: Text Brand + Nav Links + CTA (Mobile: Hamburger)</div>
+        <div class="wf-cols">
+          <div class="wf-box">Hero Headline + Board Pills + CTAs</div>
+          <div class="wf-box">Study Photo + Home Note</div>
+        </div>
+        <div class="wf-box">4 Why-Choose-Us Cards + 3 Parent Promise Highlights</div>
+        <div class="wf-box highlight">Interactive Class Tabs (1–2 | 3–4 | 5)</div>
+        <div class="wf-box">Alumni Milestones + 3 Parent Testimonials + CTA/Map + Footer</div>
+      </div>
+
+      <div class="wf-card">
+        <div class="wf-title">2. About Page (about.html)</div>
+        <div class="wf-box">Header + Page Banner (Mrs. Ratna Gupta, M.A. Psychology)</div>
+        <div class="wf-cols">
+          <div class="wf-box">Tutor Photo</div>
+          <div class="wf-box">Teaching Philosophy &amp; Patience</div>
+        </div>
+        <div class="wf-box">Academic Qualifications Table (M.A., B.A., Class XII, O-Level)</div>
+        <div class="wf-box">3-Step Daily 75-Min Study Rhythm + Study Focus Photo + Footer</div>
+      </div>
+
+      <div class="wf-card">
+        <div class="wf-title">3. Classes, Slots &amp; Rules (courses.html)</div>
+        <div class="wf-box highlight">Interactive Subject Filters + 6 Subject Cards</div>
+        <div class="wf-box highlight">Interactive Board Guide (CBSE | ICSE | UP Board)</div>
+        <div class="wf-box">3 Selectable Batch Slot Cards (A, B, C) + Variable Fee Banner</div>
+        <div class="wf-box">6 Home Tuition Student Rules + Interactive FAQ Accordion</div>
+      </div>
+
+      <div class="wf-card">
+        <div class="wf-title">4. Contact, Demo Form &amp; Map (contact.html)</div>
+        <div class="wf-box">Header + Page Banner</div>
+        <div class="wf-cols">
+          <div class="wf-box">Landmark, Email, Copy Chips &amp; Timings</div>
+          <div class="wf-box highlight">Validated Inquiry Form + Slot Prefill + Mailto/Copy</div>
+        </div>
+        <div class="wf-box highlight">Embedded Map + Open in Google Maps / Apple Maps Buttons</div>
+      </div>
+    </div>
+
+    <h2>5. Responsive Testing &amp; Smart Use of AI</h2>
+    <p>
+      CSS Grid columns collapse cleanly from multi-column desktop layouts to 2-column tablet (<code>≤960px</code>) and
+      single-column mobile (<code>≤720px</code>) layouts, with 44px+ tap targets and horizontally scrollable data tables.
+      AI was used collaboratively to plan the information architecture, draft parent-friendly content, structure modular
+      CSS/JS components, and verify HTML/link consistency while strictly enforcing assignment rules (real Creative Commons
+      imagery, no invented logo, and household address privacy).
+    </p>
+  </main>
+</body>
+</html>
