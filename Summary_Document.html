@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2669378_WD_FinalProject</title>
+  <title>26120920_WD_FinalProject</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -22,8 +22,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--ink);
       background: #eef3f2;
-      line-height: 1.5;
-      font-size: 10.5pt;
+      line-height: 1.48;
+      font-size: 10.2pt;
     }
 
     .toolbar {
@@ -54,52 +54,39 @@
       max-width: 800px;
       margin: 1.5rem auto;
       background: var(--bg);
-      padding: 2rem 2.5rem;
+      padding: 1.85rem 2.35rem;
       box-shadow: 0 8px 28px rgba(22, 33, 30, 0.08);
     }
 
     h1 {
       text-align: center;
       color: var(--teal-dark);
-      font-size: 1.65rem;
-      margin: 0 0 1rem;
+      font-size: 1.6rem;
+      margin: 0 0 0.85rem;
     }
 
     .student-meta {
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
       font-size: 0.98rem;
     }
 
     .student-meta div {
-      margin-bottom: 0.35rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
+      margin-bottom: 0.25rem;
     }
 
     .student-meta strong {
-      min-width: 68px;
       color: var(--ink);
-    }
-
-    .student-meta input {
-      border: 1px dashed #9fb5b0;
-      border-radius: 4px;
-      padding: 0.2rem 0.5rem;
-      font: inherit;
-      color: var(--ink);
-      min-width: 240px;
     }
 
     table.links-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     table.links-table td {
       border: 1px solid #b8d6d1;
-      padding: 0.55rem 0.75rem;
+      padding: 0.5rem 0.75rem;
       vertical-align: middle;
     }
 
@@ -118,45 +105,45 @@
 
     h2 {
       color: var(--teal-dark);
-      font-size: 1.12rem;
-      margin: 1.15rem 0 0.45rem;
+      font-size: 1.1rem;
+      margin: 1.05rem 0 0.4rem;
     }
 
     p {
-      margin: 0 0 0.65rem;
+      margin: 0 0 0.6rem;
       color: var(--ink);
     }
 
     ul {
-      margin: 0 0 0.75rem 1.25rem;
+      margin: 0 0 0.65rem 1.25rem;
       padding: 0;
     }
 
     li {
-      margin-bottom: 0.32rem;
+      margin-bottom: 0.28rem;
     }
 
     .swatches {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 0.45rem 0 0.65rem;
+      gap: 0.45rem;
+      margin: 0.4rem 0 0.55rem;
     }
 
     .swatch {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.38rem;
       border: 1px solid var(--line);
       border-radius: 5px;
-      padding: 0.25rem 0.55rem;
-      font-size: 0.85rem;
+      padding: 0.22rem 0.52rem;
+      font-size: 0.82rem;
       background: #fff;
     }
 
     .dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 3px;
       border: 1px solid rgba(22, 33, 30, 0.2);
     }
@@ -164,30 +151,30 @@
     .wf-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.65rem;
-      margin-top: 0.6rem;
+      gap: 0.6rem;
+      margin-top: 0.55rem;
       break-inside: avoid;
     }
 
     .wf-card {
       border: 1.5px solid var(--teal-dark);
       border-radius: 6px;
-      padding: 0.55rem;
+      padding: 0.5rem;
       background: #fbfefd;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
     }
 
     .wf-title {
       font-weight: 700;
       color: var(--teal-dark);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .wf-box {
       border: 1px dashed #8a9691;
       background: #fff;
-      padding: 0.22rem 0.4rem;
-      margin-bottom: 0.25rem;
+      padding: 0.2rem 0.38rem;
+      margin-bottom: 0.22rem;
       text-align: center;
       border-radius: 3px;
     }
@@ -205,8 +192,8 @@
     .wf-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.25rem;
-      margin-bottom: 0.25rem;
+      gap: 0.22rem;
+      margin-bottom: 0.22rem;
     }
 
     .wf-row .wf-box {
@@ -214,18 +201,17 @@
     }
 
     @media print {
+      @page {
+        size: A4;
+        margin: 0.45in 0.45in;
+      }
       body { background: #fff; }
       .toolbar { display: none; }
       .page {
         box-shadow: none;
         margin: 0;
-        padding: 0.25in 0.3in;
-        max-width: 100%;
-      }
-      .student-meta input {
-        border: none;
         padding: 0;
-        background: transparent;
+        max-width: 100%;
       }
       h2 { break-after: avoid; }
       .wf-grid { break-inside: avoid; }
@@ -234,7 +220,7 @@
 </head>
 <body>
   <div class="toolbar">
-    <span>Enter your Name below, then click <strong>Print / Save as PDF</strong> and save as <code>2669378_WD_FinalProject.pdf</code>.</span>
+    <span>Summary Document ready for export as <code>26120920_WD_FinalProject.pdf</code>.</span>
     <button type="button" onclick="window.print()">Print / Save as PDF</button>
   </div>
 
@@ -242,8 +228,8 @@
     <h1>Web Development Final Project</h1>
 
     <div class="student-meta">
-      <div><strong>Name:</strong> <input id="student-name" type="text" placeholder="Enter your full name" /></div>
-      <div><strong>Roll No:</strong> 2669378</div>
+      <div><strong>Name:</strong> Parthivi Gupta</div>
+      <div><strong>Roll No:</strong> 26120920</div>
     </div>
 
     <table class="links-table">
@@ -262,41 +248,42 @@
       <strong>The Learning Nest (Ratna Ma’am’s Classes)</strong> is a home-based primary tuition service run by
       Mrs. Ratna Gupta (M.A. Psychology, B.A., DOEACC ‘O’ Level) in Yashoda Nagar, near Maheshwar Park, Kanpur.
       She teaches all subjects for Classes 1 to 5 across CBSE, ICSE, and UP Board (both Hindi and English medium)
-      in small evening batches from Monday to Saturday (3:30–4:45 PM, 5:00–6:15 PM, and 6:30–7:45 PM). Monthly fees
-      vary by class and board, and permission was taken from her to build and publish this website. For household
-      privacy, only the broad neighborhood is shown publicly while the exact address and fees are shared after an inquiry.
+      in small Monday-to-Saturday slots (3:30–4:45 PM, 5:00–6:15 PM, and 6:30–7:45 PM). Permission was taken from
+      the owner before building and publishing the website. As requested by the owner for household privacy, monthly
+      fees are kept variable by class/board and the exact house address and call number are shared only after a
+      parent submits an inquiry.
     </p>
     <p><strong>Contact Email:</strong> ratnagupta67262@gmail.com</p>
 
     <h2>2. Website Goals</h2>
     <ul>
-      <li>Give the tuition classes a clear, trustworthy online presence for nearby families in Kanpur.</li>
-      <li>Show the teacher’s qualifications, patient teaching approach, and long-term student results clearly.</li>
-      <li>Present subjects, school board coverage, daily batch timings, and home-study rules in one place.</li>
-      <li>Let parents submit a demo/admission request and receive an automatic confirmation email with their details.</li>
+      <li>Give the tuition classes a clear, welcoming online presence for families living near Yashoda Nagar, Kanpur.</li>
+      <li>Highlight the tutor’s Psychology background, patient teaching style, qualifications, and past student outcomes.</li>
+      <li>Clearly explain subjects, school boards, batch timings, variable fees, and home-tuition student rules.</li>
+      <li>Allow parents to submit demo/admission inquiries easily and receive an automatic confirmation email with their submitted details.</li>
     </ul>
 
     <h2>3. Target Audience</h2>
     <ul>
-      <li>Parents of primary school children (Classes 1–5) living near Yashoda Nagar, Kanpur.</li>
-      <li>Families looking for small, calm home-study batches instead of crowded coaching centers.</li>
-      <li>CBSE, ICSE, and UP Board (Hindi &amp; English medium) students needing daily homework and concept support.</li>
+      <li>Parents of primary school students (Classes 1–5) looking for calm, personal attention in small batches.</li>
+      <li>Local families in and around Yashoda Nagar, Kanpur seeking an approachable home-study environment.</li>
+      <li>Students from CBSE, ICSE, and UP Board (Hindi &amp; English medium) needing daily homework and concept help.</li>
     </ul>
 
-    <h2>4. Features Implemented</h2>
+    <h2>4. Features Implemented (Tailored to Owner Requirements)</h2>
     <ul>
-      <li>Four-page responsive website: Home, About, Classes &amp; Rules, and Contact.</li>
-      <li>Interactive Class Level tabs (Classes 1–2, 3–4, and 5) and a School Board Alignment guide (CBSE, ICSE, UP Board).</li>
-      <li>Subject category filter buttons and selectable batch slot links that pre-fill the contact form.</li>
-      <li>Clear home-tuition student rules, variable fee note, and an interactive FAQ accordion.</li>
-      <li>Validated inquiry form (10-digit mobile number check, name check, and required email) with direct email delivery and automatic confirmation reply to the parent’s email ID.</li>
-      <li>Broad Yashoda Nagar Google Maps view with a link to open the area in Google Maps while keeping the exact house address private until inquiry.</li>
+      <li>Four-page responsive site (Home, About, Classes &amp; Rules, Contact) with a sticky header and mobile menu toggle.</li>
+      <li>Interactive Class Level tabs (Classes 1–2, 3–4, 5), subject category filters, and a School Board Alignment guide (CBSE, ICSE, UP Board).</li>
+      <li>Three selectable batch slot cards that auto-fill the preferred timing on the Contact page, plus a clear list of six student house rules and an interactive FAQ accordion.</li>
+      <li><strong>Strict Form Validation:</strong> Checks letter-only parent and student names, required dropdown selections, valid parent email, and an exact 10-digit numeric (0–9) mobile number with inline error messages.</li>
+      <li><strong>Direct Email &amp; Parent Confirmation Mail:</strong> Inquiries go directly to Ratna Ma’am’s email via FormSubmit, and an automated confirmation mail containing all submitted details is sent to the parent’s email ID.</li>
+      <li><strong>Broad Area Map Only (Privacy-First):</strong> Displays only the broad Yashoda Nagar / Maheshwar Park area on Google Maps (never the exact house address), guiding parents to raise a query or email for exact address, call details, and fees.</li>
     </ul>
 
     <h2>5. Design Preferences</h2>
     <ul>
       <li>
-        <strong>Colours:</strong> Clean white page background with deep ink text and calm teal accents for a friendly, readable academic look.
+        <strong>Colours:</strong> Clean white background with dark charcoal-green text and calm teal accents for high readability.
         <div class="swatches">
           <span class="swatch"><span class="dot" style="background:#ffffff"></span> Background (#FFFFFF)</span>
           <span class="swatch"><span class="dot" style="background:#16211e"></span> Ink (#16211E)</span>
@@ -304,16 +291,16 @@
           <span class="swatch"><span class="dot" style="background:#eaf8f6"></span> Soft Tint (#EAF8F6)</span>
         </div>
       </li>
-      <li><strong>Layout:</strong> Card-based sections, sticky top navigation, mobile hamburger menu, and consistent footer across all pages.</li>
-      <li><strong>Branding:</strong> Uses only the business name (<em>The Learning Nest | Ratna Ma’am’s Classes</em>) in clean text; no graphic logo was created.</li>
+      <li><strong>Layout:</strong> Card-based responsive layout across desktop and mobile, with clear typography and a consistent footer.</li>
+      <li><strong>Branding:</strong> Text-only brand header (<em>The Learning Nest | Ratna Ma’am’s Classes</em>); no logo was created since the business does not have one.</li>
     </ul>
 
     <h2>6. Wireframe / Site Structure</h2>
     <ul>
-      <li><strong>Home (index.html):</strong> Hero section, 4 parent trust cards, interactive class tabs, alumni milestones, and testimonials.</li>
-      <li><strong>About (about.html):</strong> Teaching philosophy, qualifications table, 3-step daily study rhythm, and home study photos.</li>
-      <li><strong>Classes &amp; Rules (courses.html):</strong> Filterable subjects, board alignment tabs, 3 batch slots, fee note, 6 student rules, and FAQs.</li>
-      <li><strong>Contact (contact.html):</strong> Broad location/timings info, validated inquiry form with email auto-reply, and broad area Google Map.</li>
+      <li><strong>Home (index.html):</strong> Hero section, 4 trust cards, interactive class tabs, alumni milestones, and parent testimonials.</li>
+      <li><strong>About (about.html):</strong> Teaching philosophy, academic qualifications table, 3-step daily study rhythm, and home study photos.</li>
+      <li><strong>Classes &amp; Rules (courses.html):</strong> Subject filters, board alignment guide, 3 batch slots, fee note, 6 student rules, and FAQs.</li>
+      <li><strong>Contact (contact.html):</strong> Broad neighborhood &amp; timings info, validated inquiry form with email confirmation, and broad area Google Map.</li>
     </ul>
 
     <div class="wf-grid">
@@ -351,7 +338,7 @@
         <div class="wf-title">Contact &amp; Map (contact.html)</div>
         <div class="wf-box">Header + Page Banner</div>
         <div class="wf-row">
-          <div class="wf-box">Area, Email &amp; Timings</div>
+          <div class="wf-box">Broad Area, Email &amp; Timings</div>
           <div class="wf-box tint">Validated Form + Auto-Reply</div>
         </div>
         <div class="wf-box">Broad Area Google Map + Open in Maps + Footer</div>
@@ -360,9 +347,9 @@
 
     <h2>7. Tools and Technology Decisions</h2>
     <ul>
-      <li><strong>HTML5, CSS3, and Vanilla JavaScript:</strong> Semantic HTML across 4 pages, custom responsive CSS (Flexbox &amp; Grid), and JavaScript for tabs, filters, accordions, and 10-digit form validation.</li>
-      <li><strong>FormSubmit &amp; GitHub Pages:</strong> FormSubmit handles email delivery and parent auto-reply confirmations without a custom server; the site is hosted free on GitHub Pages with source code on GitHub.</li>
-      <li><strong>Use of AI:</strong> AI helped draft layout code, responsive CSS, and validation scripts; all business content, design checks, and final edits were reviewed by me.</li>
+      <li><strong>HTML5, CSS3, and Vanilla JavaScript:</strong> Semantic HTML across 4 pages, custom responsive CSS (Flexbox &amp; Grid), and JavaScript for interactive tabs, subject filters, FAQ accordions, and 10-digit form validation.</li>
+      <li><strong>FormSubmit &amp; GitHub Pages:</strong> FormSubmit handles inquiry email delivery and parent auto-reply confirmations without a custom backend; the site is hosted free on GitHub Pages with source code on GitHub.</li>
+      <li><strong>Use of AI:</strong> AI assisted with responsive layout structure, CSS styling, and JavaScript validation snippets; all business details, owner rules, and final edits were reviewed by me.</li>
     </ul>
   </main>
 </body>
