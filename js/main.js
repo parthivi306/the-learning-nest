@@ -97,26 +97,34 @@ function initSlotPrefill() {
 }
 
 /**
- * Validate the tuition inquiry form (10-digit phone 0-9, name checks, optional email),
- * build a pre-filled email link, and unlock the exact map pin only after submission.
+ * Validate inquiry form (10-digit phone 0-9, name checks, required parent email),
+ * prepare FormSubmit auto-reply receipt for the parent's email, and handle ?submitted=1 return.
  */
 function initInquiryForm() {
   const form = document.getElementById("inquiry-form");
   const statusBox = document.getElementById("form-status");
   const summaryEl = document.getElementById("status-summary");
-  const mailtoLink = document.getElementById("mailto-link");
   const resetBtn = document.getElementById("reset-form-btn");
   const phoneInput = document.getElementById("parent-phone");
 
   if (!form || !statusBox) return;
 
-  const AREA_MAP_SRC =
-    "https://www.google.com/maps?q=Yashoda+Nagar,+Kanpur,+Uttar+Pradesh+208011&z=14&output=embed";
-  const EXACT_MAP_SRC =
-    "https://www.google.com/maps?q=26.415454,80.330005&z=16&output=embed";
-  const EXACT_GMAPS_URL = "https://maps.app.goo.gl/t39gVb6LL5ohVLNy9";
-  const EXACT_AMAPS_URL =
-    "https://maps.apple.com/?ll=26.415454,80.330005&q=The+Learning+Nest+Ratna+Maam+Classes";
+  // Show confirmation state when returning from FormSubmit (_next=?submitted=1)
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("submitted") === "1") {
+    let savedSummary = "";
+    try {
+      savedSummary = sessionStorage.getItem("tln_last_inquiry") || "";
+      sessionStorage.removeItem("tln_last_inquiry");
+    } catch {
+      savedSummary = "";
+    }
+    summaryEl.textContent =
+      savedSummary ||
+      "Thank you! Your tuition inquiry has been sent to Mrs. Ratna Gupta, and a confirmation email with your details has been sent to your email address.";
+    form.hidden = true;
+    statusBox.classList.add("visible");
+  }
 
   const requiredFields = [
     { id: "parent-name", label: "parent's name" },
@@ -124,17 +132,18 @@ function initInquiryForm() {
     { id: "student-class", label: "class" },
     { id: "school-board", label: "school board" },
     { id: "preferred-slot", label: "preferred batch slot" },
-    { id: "parent-phone", label: "10-digit mobile number" }
+    { id: "parent-phone", label: "10-digit mobile number" },
+    { id: "parent-email", label: "email address" }
   ];
 
-  // Keep phone field strictly numeric (0-9, max 10 digits) as the user types.
+  // Keep mobile number strictly digits 0-9 (max 10)
   if (phoneInput) {
     phoneInput.addEventListener("input", () => {
       phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "").slice(0, 10);
     });
   }
 
-  // Clear inline error highlight when a field is edited.
+  // Clear field errors on edit
   form.querySelectorAll("input, select, textarea").forEach((field) => {
     const clearFieldError = () => {
       field.classList.remove("input-error");
@@ -161,43 +170,7 @@ function initInquiryForm() {
     });
   };
 
-  const toggleExactMap = (unlock) => {
-    const iframe = document.getElementById("tuition-map-iframe");
-    const lockedActions = document.getElementById("map-locked-actions");
-    const unlockedActions = document.getElementById("map-unlocked-actions");
-    const privacyNote = document.getElementById("map-privacy-note");
-    const exactGmapsBtn = document.getElementById("exact-gmaps-btn");
-    const exactAmapsBtn = document.getElementById("exact-amaps-btn");
-    const statusGmapsLink = document.getElementById("status-gmaps-link");
-
-    if (unlock) {
-      if (iframe) iframe.src = EXACT_MAP_SRC;
-      if (lockedActions) lockedActions.hidden = true;
-      if (unlockedActions) unlockedActions.hidden = false;
-      if (exactGmapsBtn) exactGmapsBtn.href = EXACT_GMAPS_URL;
-      if (exactAmapsBtn) exactAmapsBtn.href = EXACT_AMAPS_URL;
-      if (statusGmapsLink) {
-        statusGmapsLink.href = EXACT_GMAPS_URL;
-        statusGmapsLink.target = "_blank";
-        statusGmapsLink.rel = "noopener noreferrer";
-        statusGmapsLink.textContent = "Open Exact Pin in Google Maps ↗";
-      }
-      if (privacyNote) {
-        privacyNote.textContent =
-          "Exact Location Unlocked: Thank you for submitting your query. The map pin and Google Maps / Apple Maps links below now point to the exact tuition home location.";
-      }
-    } else {
-      if (iframe) iframe.src = AREA_MAP_SRC;
-      if (lockedActions) lockedActions.hidden = false;
-      if (unlockedActions) unlockedActions.hidden = true;
-      if (privacyNote) {
-        privacyNote.textContent =
-          "Address Privacy Notice: For household safety, the exact house pin and Google Maps directions link stay hidden until you submit a tuition query in the form above.";
-      }
-    }
-  };
-
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     clearErrors();
 
@@ -227,16 +200,12 @@ function initInquiryForm() {
       markInvalid("student-name", "Please enter a valid student name using letters only (min 2 characters).");
     }
 
-    // Strict 10-digit (0-9) mobile number check
     if (values["parent-phone"] && !/^[0-9]{10}$/.test(values["parent-phone"])) {
       markInvalid("parent-phone", "Please enter an exact 10-digit mobile number using digits 0–9 only.");
     }
 
-    // Optional email check when provided
-    const emailInput = document.getElementById("parent-email");
-    const parentEmail = emailInput ? emailInput.value.trim() : "";
-    if (parentEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(parentEmail)) {
-      markInvalid("parent-email", "Please enter a valid email address (or leave it blank).");
+    if (values["parent-email"] && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values["parent-email"])) {
+      markInvalid("parent-email", "Please enter a valid email address so we can send your confirmation receipt.");
     }
 
     if (firstInvalidId) {
@@ -246,102 +215,52 @@ function initInquiryForm() {
     }
 
     const notes = document.getElementById("notes").value.trim() || "None";
-    const emailLine = parentEmail ? `Parent Email: ${parentEmail}\n` : "";
-    const subjectText = `Tuition Inquiry: ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]})`;
-    const plainMessage =
-      `Hello Ratna Ma'am,\n\n` +
-      `I would like to inquire about primary tuition at The Learning Nest.\n\n` +
-      `Parent Name: ${values["parent-name"]}\n` +
-      `Student Name: ${values["student-name"]}\n` +
-      `Class: ${values["student-class"]}\n` +
-      `Board: ${values["school-board"]}\n` +
-      `Preferred Slot: ${values["preferred-slot"]}\n` +
-      `Parent Mobile: ${values["parent-phone"]}\n` +
-      emailLine +
-      `Additional Notes: ${notes}\n\n` +
-      `Please confirm slot availability and monthly fee details.\nThank you!`;
+    const subjectInput = document.getElementById("form-subject");
+    const autoresponseInput = document.getElementById("form-autoresponse");
 
-    mailtoLink.href = `mailto:ratnagupta67262@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(plainMessage)}`;
-    mailtoLink.hidden = true;
-
-    const submitBtn = document.getElementById("submit-btn");
-    const statusTitle = document.getElementById("status-title");
-    const originalBtnText = submitBtn ? submitBtn.textContent : "Submit Tuition Request";
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending Request...";
+    if (subjectInput) {
+      subjectInput.value = `Tuition Inquiry: ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]})`;
     }
-
-    let delivered = false;
-    let activationNeeded = false;
+    if (autoresponseInput) {
+      autoresponseInput.value =
+        `Hello ${values["parent-name"]},\n\n` +
+        `Your tuition request has been sent to The Learning Nest (Ratna Ma'am's Classes).\n\n` +
+        `Submitted Details:\n` +
+        `- Student: ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]})\n` +
+        `- Preferred Slot: ${values["preferred-slot"]}\n` +
+        `- Mobile Number: ${values["parent-phone"]}\n` +
+        `- Notes: ${notes}\n\n` +
+        `Mrs. Ratna Gupta will contact you shortly with monthly fee details and the exact home address near Maheshwar Park, Yashoda Nagar, Kanpur.\n\n` +
+        `Warm regards,\nThe Learning Nest — Ratna Ma'am's Classes`;
+    }
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/ratnagupta67262@gmail.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          _subject: subjectText,
-          _template: "table",
-          "Parent Name": values["parent-name"],
-          "Student Name": values["student-name"],
-          Class: values["student-class"],
-          Board: values["school-board"],
-          "Preferred Slot": values["preferred-slot"],
-          "Parent Mobile": values["parent-phone"],
-          "Parent Email": parentEmail || "Not provided",
-          Notes: notes
-        })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (response.ok && (data.success === true || data.success === "true")) {
-        delivered = true;
-      } else if (String(data.message || "").toLowerCase().includes("activat")) {
-        activationNeeded = true;
-      }
+      sessionStorage.setItem(
+        "tln_last_inquiry",
+        `Thank you, ${values["parent-name"]}! Your request for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) has been sent to Ratna Ma'am, and a confirmation email has been sent to ${values["parent-email"]}.`
+      );
     } catch {
-      delivered = false;
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-      }
+      // Ignore storage failures in private browsing
     }
 
-    if (delivered) {
-      if (statusTitle) statusTitle.textContent = "Request Sent to Ratna Ma’am!";
-      summaryEl.textContent =
-        `Thank you, ${values["parent-name"]}! Your inquiry for ${values["student-name"]} (${values["student-class"]}, ` +
-        `${values["school-board"]}, ${values["preferred-slot"]}) has been sent directly to ratnagupta67262@gmail.com.`;
-    } else if (activationNeeded) {
-      if (statusTitle) statusTitle.textContent = "1-Time Email Activation Required";
-      summaryEl.textContent =
-        `FormSubmit sent an activation link to ratnagupta67262@gmail.com. Once you click "Activate Form" in that email, ` +
-        `all future submissions deliver automatically. You can also send this inquiry immediately via your email app below:`;
-      mailtoLink.hidden = false;
-    } else {
-      if (statusTitle) statusTitle.textContent = "Send via Email App (Backup)";
-      summaryEl.textContent =
-        `Thank you, ${values["parent-name"]}! Direct online delivery could not be reached from this preview. Click below ` +
-        `to send your pre-filled inquiry to ratnagupta67262@gmail.com:`;
-      mailtoLink.hidden = false;
+    const submitBtn = document.getElementById("submit-btn");
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting Request...";
     }
 
-    form.hidden = true;
-    statusBox.classList.add("visible");
-    toggleExactMap(true);
+    form.submit();
   });
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       form.reset();
       clearErrors();
-      mailtoLink.hidden = true;
       statusBox.classList.remove("visible");
       form.hidden = false;
-      toggleExactMap(false);
+      if (window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
     });
   }
 }
@@ -390,7 +309,7 @@ function initBoardGuide() {
 }
 
 /**
- * Copy landmark, email, or formatted request text to clipboard with instant feedback.
+ * Copy email to clipboard with instant feedback.
  */
 function initCopyButtons() {
   document.addEventListener("click", async (event) => {

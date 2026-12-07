@@ -52,13 +52,13 @@
         <div>
           <h2>Tuition Details &amp; Location</h2>
           <p>
-            Classes are conducted at Mrs. Ratna Gupta’s home study space. For household privacy, the exact house number
-            is shared directly once your inquiry is confirmed.
+            Classes are held at Mrs. Ratna Gupta’s home study room in Yashoda Nagar, Kanpur. For household privacy,
+            the exact house address, call number, and monthly fee details are shared after you raise a query.
           </p>
 
           <div class="info-list">
             <div class="info-box">
-              <strong>Neighborhood Landmark</strong>
+              <strong>Broad Neighborhood Area</strong>
               <span>Yashoda Nagar, Near Maheshwar Park, Kanpur 208011, Uttar Pradesh</span>
             </div>
 
@@ -76,17 +76,22 @@
             </div>
 
             <div class="info-box">
-              <strong>Classes, Boards &amp; Fees</strong>
-              <span>Classes 1 to 5 (All Subjects) • CBSE, ICSE &amp; UP Board (Hindi &amp; English Medium) • Variable monthly fees based on class &amp; needs.</span>
+              <strong>Address, Call &amp; Fee Details</strong>
+              <span>Classes 1 to 5 (All Subjects) • CBSE, ICSE &amp; UP Board. Please submit the form or email us to receive exact address, call timing, and monthly fee details.</span>
             </div>
           </div>
         </div>
 
         <div class="form-card">
           <h2>Send a Tuition Request</h2>
-          <p>Fill out the form below to send your tuition request directly to Ratna Ma’am’s email.</p>
+          <p>Submit your details below. Your request goes directly to Ratna Ma’am, and an automated confirmation copy is sent to your email ID.</p>
 
-          <form id="inquiry-form" novalidate>
+          <form id="inquiry-form" action="https://formsubmit.co/ratnagupta67262@gmail.com" method="POST" novalidate>
+            <input type="hidden" name="_subject" id="form-subject" value="New Tuition Inquiry — The Learning Nest" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value="https://parthivi306.github.io/the-learning-nest/contact.html?submitted=1" />
+            <input type="hidden" name="_autoresponse" id="form-autoresponse" value="Thank you for contacting The Learning Nest (Ratna Ma'am's Classes). We have received your inquiry." />
+
             <div class="form-row">
               <div class="form-group">
                 <label for="parent-name">Parent’s Name *</label>
@@ -159,13 +164,15 @@
             </div>
 
             <div class="form-group">
-              <label for="parent-email">Parent Email Address (Optional)</label>
+              <label for="parent-email">Parent Email Address *</label>
               <input
                 type="email"
                 id="parent-email"
-                name="parentEmail"
+                name="email"
                 placeholder="e.g., parent@example.com"
+                required
               />
+              <span class="field-hint">A confirmation email with your submitted details will be sent here.</span>
               <span class="error-msg" data-error-for="parent-email"></span>
             </div>
 
@@ -181,15 +188,7 @@
             <h4 id="status-title">Request Sent to Ratna Ma’am!</h4>
             <p id="status-summary"></p>
             <div class="status-actions">
-              <a class="btn btn-accent btn-sm" id="mailto-link" href="mailto:ratnagupta67262@gmail.com" hidden>Send via Email App</a>
               <button class="btn btn-outline btn-sm" id="reset-form-btn" type="button">Send Another Request</button>
-            </div>
-            <div class="unlocked-box">
-              <strong>Unlocked Tuition Home Directions</strong>
-              <p>Since you raised an inquiry, you can now open the exact home location pin in your Maps app:</p>
-              <div class="status-actions">
-                <a class="btn btn-primary btn-sm" id="status-gmaps-link" href="#location-map">View Exact Pin on Map</a>
-              </div>
             </div>
           </div>
         </div>
@@ -201,18 +200,17 @@
         <div class="map-card">
           <div class="map-grid">
             <div>
-              <span class="eyebrow">Reach The Learning Nest</span>
-              <h2>Neighborhood Location &amp; Maps Navigation</h2>
+              <span class="eyebrow">General Area Map</span>
+              <h2>Yashoda Nagar, Kanpur (208011)</h2>
               <p>
-                Classes are held at Mrs. Ratna Gupta’s home in <strong>Yashoda Nagar (near Maheshwar Park), Kanpur 208011</strong>.
-                Right now the map shows the general neighborhood area only.
+                This map shows our broad neighborhood area near <strong>Maheshwar Park, Yashoda Nagar, Kanpur</strong>.
               </p>
-              <p class="map-note" id="map-privacy-note">
-                Address Privacy Notice: For household safety, the exact house pin and Google Maps directions link stay
-                hidden until you submit a tuition query in the form above.
+              <p class="map-note">
+                For the exact house address, call details, and monthly fee structure, please raise a query using the
+                form above or email <a href="mailto:ratnagupta67262@gmail.com">ratnagupta67262@gmail.com</a>.
               </p>
 
-              <div class="map-actions" id="map-locked-actions">
+              <div class="map-actions">
                 <a
                   class="btn btn-primary btn-sm"
                   href="https://www.google.com/maps/search/?api=1&amp;query=Yashoda+Nagar,+Kanpur,+Uttar+Pradesh+208011"
@@ -222,33 +220,12 @@
                   Open Area in Google Maps
                 </a>
               </div>
-
-              <div class="map-actions" id="map-unlocked-actions" hidden>
-                <a
-                  class="btn btn-primary btn-sm"
-                  id="exact-gmaps-btn"
-                  href="#location-map"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Exact Location in Google Maps
-                </a>
-                <a
-                  class="btn btn-outline btn-sm"
-                  id="exact-amaps-btn"
-                  href="#location-map"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open in Apple Maps
-                </a>
-              </div>
             </div>
 
             <div class="map-frame">
               <iframe
                 id="tuition-map-iframe"
-                title="Neighborhood map of Yashoda Nagar, Kanpur"
+                title="Broad neighborhood map of Yashoda Nagar, Kanpur"
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
                 src="https://www.google.com/maps?q=Yashoda+Nagar,+Kanpur,+Uttar+Pradesh+208011&amp;z=14&amp;output=embed"
@@ -279,7 +256,6 @@
             <li><a href="about.html">About Mrs. Ratna Gupta</a></li>
             <li><a href="courses.html">Subjects, Slots &amp; Home Rules</a></li>
             <li><a href="contact.html">Request Demo / Contact</a></li>
-            <li><a href="contact.html#location-map">Neighborhood Map (Kanpur)</a></li>
           </ul>
         </div>
 
