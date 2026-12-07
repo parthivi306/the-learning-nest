@@ -97,40 +97,20 @@ function initSlotPrefill() {
 }
 
 /**
- * EmailJS configuration for direct inquiry delivery + parent auto-reply confirmation.
- * Replace the three placeholder values with your EmailJS dashboard IDs.
- */
-const EMAILJS_CONFIG = {
-  publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
-  serviceId: "YOUR_EMAILJS_SERVICE_ID",
-  templateId: "YOUR_EMAILJS_TEMPLATE_ID"
-};
-
-/**
- * Validate inquiry form (10-digit phone 0-9, name checks, required parent email),
- * send directly via EmailJS (with linked auto-reply to parent's email) when configured,
- * and fall back cleanly to mailto if offline or unconfigured.
+ * Validate inquiry form (10-digit phone 0-9, name checks, email check),
+ * and open Gmail (gmail.com on desktop / Gmail or mail app on phone) pre-filled
+ * to ratnagupta67262@gmail.com with all submitted details.
  */
 function initInquiryForm() {
   const form = document.getElementById("inquiry-form");
   const statusBox = document.getElementById("form-status");
-  const statusTitle = document.getElementById("status-title");
   const summaryEl = document.getElementById("status-summary");
+  const gmailLink = document.getElementById("gmail-link");
   const mailtoLink = document.getElementById("mailto-link");
   const resetBtn = document.getElementById("reset-form-btn");
   const phoneInput = document.getElementById("parent-phone");
 
   if (!form || !statusBox) return;
-
-  const isEmailJsConfigured =
-    typeof window.emailjs !== "undefined" &&
-    !EMAILJS_CONFIG.publicKey.startsWith("YOUR_") &&
-    !EMAILJS_CONFIG.serviceId.startsWith("YOUR_") &&
-    !EMAILJS_CONFIG.templateId.startsWith("YOUR_");
-
-  if (isEmailJsConfigured) {
-    window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
-  }
 
   const requiredFields = [
     { id: "parent-name", label: "parent's name" },
@@ -176,7 +156,7 @@ function initInquiryForm() {
     });
   };
 
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     clearErrors();
 
@@ -211,7 +191,7 @@ function initInquiryForm() {
     }
 
     if (values["parent-email"] && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values["parent-email"])) {
-      markInvalid("parent-email", "Please enter a valid email address so we can send your confirmation receipt.");
+      markInvalid("parent-email", "Please enter a valid email address.");
     }
 
     if (firstInvalidId) {
@@ -222,7 +202,7 @@ function initInquiryForm() {
 
     const notes = document.getElementById("notes").value.trim() || "None";
     const subjectText = `Tuition Inquiry: ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]})`;
-    const plainMessage =
+    const bodyText =
       `Hello Ratna Ma'am,\n\n` +
       `I would like to inquire about primary tuition at The Learning Nest.\n\n` +
       `Parent Name: ${values["parent-name"]}\n` +
@@ -233,65 +213,40 @@ function initInquiryForm() {
       `Parent Mobile: ${values["parent-phone"]}\n` +
       `Parent Email: ${values["parent-email"]}\n` +
       `Additional Notes: ${notes}\n\n` +
-      `Please confirm slot availability, exact address, and monthly fee details.\nThank you!`;
+      `Please share monthly fee details, call timing, and the home address near Maheshwar Park.\nThank you!`;
 
-    if (mailtoLink) {
-      mailtoLink.href = `mailto:ratnagupta67262@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(plainMessage)}`;
-      mailtoLink.hidden = true;
-    }
+    const recipient = "ratnagupta67262@gmail.com";
+    const gmailUrl =
+      `https://mail.google.com/mail/?view=cm&fs=1` +
+      `&to=${encodeURIComponent(recipient)}` +
+      `&su=${encodeURIComponent(subjectText)}` +
+      `&body=${encodeURIComponent(bodyText)}`;
+    const mailtoUrl =
+      `mailto:${recipient}` +
+      `?subject=${encodeURIComponent(subjectText)}` +
+      `&body=${encodeURIComponent(bodyText)}`;
 
-    const submitBtn = document.getElementById("submit-btn");
-    const originalBtnText = submitBtn ? submitBtn.textContent : "Submit Tuition Request";
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Submitting Request...";
-    }
+    if (gmailLink) gmailLink.href = gmailUrl;
+    if (mailtoLink) mailtoLink.href = mailtoUrl;
 
-    let sentDirectly = false;
-
-    if (isEmailJsConfigured) {
-      try {
-        await window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
-          parent_name: values["parent-name"],
-          student_name: values["student-name"],
-          student_class: values["student-class"],
-          school_board: values["school-board"],
-          preferred_slot: values["preferred-slot"],
-          parent_phone: values["parent-phone"],
-          email: values["parent-email"],
-          notes
-        });
-        sentDirectly = true;
-      } catch {
-        sentDirectly = false;
-      }
-    }
-
-    if (submitBtn) {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalBtnText;
-    }
-
-    if (sentDirectly) {
-      if (statusTitle) statusTitle.textContent = "Request Sent to Ratna Ma’am!";
-      summaryEl.textContent =
-        `Thank you, ${values["parent-name"]}! Your request for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) has been sent directly to ratnagupta67262@gmail.com, and a confirmation email has been sent to ${values["parent-email"]}.`;
-    } else {
-      if (statusTitle) statusTitle.textContent = "Request Prepared!";
-      summaryEl.textContent =
-        `Thank you, ${values["parent-name"]}! Your request for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) is ready. Click "Send via Email App" below to dispatch it directly to ratnagupta67262@gmail.com.`;
-      if (mailtoLink) mailtoLink.hidden = false;
-    }
+    summaryEl.textContent =
+      `Your inquiry for ${values["student-name"]} (${values["student-class"]}, ${values["school-board"]}, ${values["preferred-slot"]}) has been prepared with To: ${recipient}. Just press Send in Gmail (or use Open Mail App below).`;
 
     form.hidden = true;
     statusBox.classList.add("visible");
+
+    const isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = mailtoUrl;
+    } else {
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
   });
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       form.reset();
       clearErrors();
-      if (mailtoLink) mailtoLink.hidden = true;
       statusBox.classList.remove("visible");
       form.hidden = false;
     });

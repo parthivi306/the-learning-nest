@@ -84,7 +84,7 @@
 
         <div class="form-card">
           <h2>Send a Tuition Request</h2>
-          <p>Submit your details below. Your request goes directly to Ratna Ma’am, and an automated confirmation copy is sent to your email ID.</p>
+          <p>Fill out your details below. Submitting opens Gmail with your inquiry pre-filled to <strong>ratnagupta67262@gmail.com</strong>.</p>
 
           <form id="inquiry-form" novalidate>
             <div class="form-row">
@@ -167,7 +167,7 @@
                 placeholder="e.g., parent@example.com"
                 required
               />
-              <span class="field-hint">A confirmation email with your submitted details will be sent here.</span>
+              <span class="field-hint">Your email address so Ratna Ma’am can reply to your inquiry.</span>
               <span class="error-msg" data-error-for="parent-email"></span>
             </div>
 
@@ -180,11 +180,12 @@
           </form>
 
           <div class="form-status" id="form-status" role="status" aria-live="polite">
-            <h4 id="status-title">Request Sent to Ratna Ma’am!</h4>
+            <h4 id="status-title">Gmail Compose Opened!</h4>
             <p id="status-summary"></p>
             <div class="status-actions">
-              <a class="btn btn-primary btn-sm" id="mailto-link" href="mailto:ratnagupta67262@gmail.com" hidden>Send via Email App</a>
-              <button class="btn btn-outline btn-sm" id="reset-form-btn" type="button">Send Another Request</button>
+              <a class="btn btn-primary btn-sm" id="gmail-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ratnagupta67262@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+              <a class="btn btn-outline btn-sm" id="mailto-link" href="mailto:ratnagupta67262@gmail.com">Open Mail App</a>
+              <button class="btn btn-outline btn-sm" id="reset-form-btn" type="button">Edit / New Request</button>
             </div>
           </div>
         </div>
@@ -273,7 +274,6 @@
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
